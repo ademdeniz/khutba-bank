@@ -30,6 +30,9 @@ Append an object to `window.KHUTBAS` in `khutbas.js`:
   series: {                           // optional: groups khutbas into a numbered series
     name_bs: "Zajednica i odgovornost", name_en: "Community and Responsibility", part: 1, total: 6
   },
+  notice: {                           // optional: Bosnian-only announcement shown after the khutba
+    title: "Obavijest o izborima", intro: ["..."], items: ["..."], outro: ["..."]
+  },
   references: [                       // optional: hadith and other sources, shown at the bottom
     { label: "Sahih Muslim 2999", url: "https://sunnah.com/muslim:2999" }
   ],

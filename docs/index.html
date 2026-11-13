@@ -137,7 +137,12 @@
       var parts = [k.title_bs, k.title_en, (k.tags || []).join(" ")];
       if (k.series) parts.push(k.series.name_bs, k.series.name_en);
       (k.rows || []).forEach(function (r) { parts.push(r.bs, r.en, r.arabic_ref); });
+      if (k.notice) parts.push(noticeLines(k.notice).join(" "));
       return normalize(parts.join(" \n "));
+    }
+    // Optional Bosnian-only announcement read after the khutba (e.g. election notices).
+    function noticeLines(n) {
+      return [n.title].concat(n.intro || [], (n.items || []).map(function (i) { return "- " + i; }), n.outro || []).filter(Boolean);
     }
     KHUTBAS.forEach(function (k) { k._hay = haystack(k); });
 
@@ -188,6 +193,7 @@
         if ((mode === "bs" || mode === "both") && r.bs) lines.push(r.bs, "");
         if ((mode === "en" || mode === "both") && r.en) lines.push(r.en, "");
       });
+      if (k.notice && mode !== "en") lines.push(noticeLines(k.notice).join("\n"), "");
       var cites = citations(k);
       if (cites.length) {
         lines.push(mode === "bs" ? "Izvori:" : mode === "en" ? "Sources:" : "Izvori / Sources:");
@@ -353,6 +359,19 @@
         tbody
       ]);
 
+      var notice = null;
+      if (k.notice) {
+        var n = k.notice;
+        notice = el("aside", { class: "notice", lang: "bs" }, [el("h3", { text: n.title })]);
+        (n.intro || []).forEach(function (t) { notice.appendChild(el("p", { text: t })); });
+        if (n.items && n.items.length) {
+          var ul = el("ul");
+          n.items.forEach(function (t) { ul.appendChild(el("li", { text: t })); });
+          notice.appendChild(ul);
+        }
+        (n.outro || []).forEach(function (t) { notice.appendChild(el("p", { text: t })); });
+      }
+
       var cites = citations(k);
       var srcList = el("ol", { class: "cites" });
       cites.forEach(function (c) { srcList.appendChild(el("li", null, [link(c.url, c.label)])); });
@@ -367,6 +386,7 @@
           actions
         ]),
         el("div", { class: "table-wrap" }, [table]),
+        notice,
         cites.length ? el("footer", { class: "card-sources" }, [el("h3", { text: "Izvori / Sources" }), srcList]) : null
       ]);
     }

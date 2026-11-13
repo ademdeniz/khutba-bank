@@ -317,6 +317,22 @@ window.KHUTBAS = [
       source_url: "https://www.khutbahbank.org.uk/v1/Royal_Holloway_khutbahs/ElectionsNewMuslimsNewSchool.htm",
       series: part(3),
       tags: ["community", "responsibility", "board-elections"],
+      notice: {
+        title: "Obavijest o izborima u Islamskoj zajednici",
+        intro: [
+          "Uz odobrenje Rijaseta IZ u BiH, Izvršni odbor IZBSA pokrenuo je izbore na nivou džemata. Osnovane su Glavna izborna komisija i Izborna komisija Medžlisa 3."
+        ],
+        items: [
+          "Izbori u našem džematu moraju se održati u decembru 2026. godine.",
+          "Džemat osniva svoju izbornu komisiju, koja radi direktno s Izbornom komisijom Medžlisa. Članovi izborne komisije džemata ne mogu biti kandidati na ovim izborima.",
+          "Odbor džemata će članove blagovremeno obavijestiti o datumu i vremenu izbora. Izbori se mogu održati i mimo redovne godišnje skupštine.",
+          "Izabrani će svoje dužnosti obavljati naredne četiri godine.",
+          "Pitanja i nedoumice: Izborna komisija Medžlisa 3, izbori3@izbsa.com."
+        ],
+        outro: [
+          "Molimo dragog Boga da nam pomogne da u džematski odbor kandidujemo i izaberemo osobe koje će vrijedno i savjesno obavljati svoje dužnosti."
+        ]
+      },
       references: [
         { label: "Sahih al-Bukhari 893", url: "https://sunnah.com/bukhari:893" },
         { label: "Khutbah Bank: Community (Arshad Gamiet)", url: "https://www.khutbahbank.org.uk/v1/Royal_Holloway_khutbahs/Community.htm" }
