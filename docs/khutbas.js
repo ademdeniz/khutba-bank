@@ -649,3 +649,75 @@ window.KHUTBAS.push({
       }
   ]
 });
+
+window.KHUTBAS.push({
+  id: "toplina-u-zimi",
+  title_bs: "Toplina u Zimi",
+  title_en: "Warmth in Winter",
+  date: "2026-12-04",
+  source: "Original",
+  source_url: "",
+  tags: ["community", "neighbours", "mercy", "winter"],
+  references: [
+    { label: "Sahih al-Bukhari 6014", url: "https://sunnah.com/bukhari:6014" },
+    { label: "Sahih Muslim 47", url: "https://sunnah.com/muslim:47a" },
+    { label: "Sahih Muslim 2569", url: "https://sunnah.com/muslim:2569" },
+    { label: "Jami` at-Tirmidhi 1924", url: "https://sunnah.com/tirmidhi:1924" }
+  ],
+  rows: [
+      {
+        bs: "Elhamdulillah, hvala Allahu, Milostivom i Samilosnom, koji smjenjuje godišnja doba i koji je milost stavio u srca Svojih robova. Neka su salavat i selam na našeg Poslanika Muhammeda, na njegovu porodicu i ashabe.",
+        en: "All praise is due to Allah, the Most Merciful, the Most Compassionate, who turns the seasons and who placed mercy in the hearts of His servants. May peace and blessings be upon our Prophet Muhammad, upon his family and his companions."
+      },
+      {
+        bs: "Draga braćo i sestre, zima je opet stigla u Erie. Snijeg, rani mrak, dugi hladni dani. Za mnoge je to vrijeme toplog doma, ali za neke je to najusamljenije doba godine: stariji komšija čija su djeca daleko, bolesni brat koji više ne dolazi na džumu, nova porodica bez zimske odjeće.",
+        en: "Dear brothers and sisters, winter has come to Erie again. Snow, early darkness, long cold days. For many it is a season of warm homes, but for some it is the loneliest time of the year: the elderly neighbor whose children live far away, the sick brother who no longer comes to Jumu'ah, the new family without winter clothes."
+      },
+      {
+        arabic: "وَٱعْبُدُوا۟ ٱللَّهَ وَلَا تُشْرِكُوا۟ بِهِۦ شَيْـًٔا ۖ وَبِٱلْوَٰلِدَيْنِ إِحْسَـٰنًا وَبِذِى ٱلْقُرْبَىٰ وَٱلْيَتَـٰمَىٰ وَٱلْمَسَـٰكِينِ وَٱلْجَارِ ذِى ٱلْقُرْبَىٰ وَٱلْجَارِ ٱلْجُنُبِ وَٱلصَّاحِبِ بِٱلْجَنۢبِ وَٱبْنِ ٱلسَّبِيلِ وَمَا مَلَكَتْ أَيْمَـٰنُكُمْ ۗ إِنَّ ٱللَّهَ لَا يُحِبُّ مَن كَانَ مُخْتَالًا فَخُورًا",
+        arabic_ref: "An-Nisa 4:36",
+        arabic_url: "https://quran.com/4/36",
+        bs: "Allah, dželle šanuhu, kaže: \"Allahu ibadet činite i nikoga Njemu ravnim ne smatrajte! Roditeljima dobro činite, i rođacima, i siročadi, i siromasima, i komšiji bliskom, i komšiji daljem, i drugu pored sebe, i putniku, i onima koji su u vašoj vlasti. Allah, zaista, ne voli one koji se ohole i hvale.\"",
+        en: "Allah, exalted is He, says: \"Worship Allah and associate nothing with Him, and to parents do good, and to relatives, orphans, the needy, the near neighbor, the neighbor farther away, the companion at your side, the traveler, and those whom your right hands possess. Indeed, Allah does not like those who are self-deluding and boastful.\""
+      },
+      {
+        bs: "Pogledajte kome je Allah naredio da činimo dobro odmah nakon roditelja i rodbine: komšiji bliskom i komšiji daljem, i drugu pored sebe. To je čovjek u kući do nas, kolega na poslu, drug iz razreda, bio musliman ili ne.",
+        en: "Look at whom Allah commands us to treat well, right after parents and relatives: the near neighbor and the neighbor farther away, and the companion at our side. That is the person in the house next door, the colleague at work, the classmate at school, Muslim or not."
+      },
+      {
+        bs: "Poslanik, sallallahu alejhi ve sellem, je rekao: \"Džibril mi je toliko preporučivao komšiju da sam pomislio da će mu dati pravo nasljedstva.\" (Buhari) I rekao je: \"Ko vjeruje u Allaha i Sudnji dan, neka počasti svoga komšiju.\" (Muslim) Ove zime to može biti nešto sasvim jednostavno: očistiti snijeg ispred kuće starijeg komšije, pokucati na vrata i pitati treba li mu nešto iz prodavnice.",
+        en: "The Prophet, peace and blessings be upon him, said: \"Jibreel kept advising me about the neighbor until I thought he would make him an heir.\" (Bukhari) And he said: \"Whoever believes in Allah and the Last Day, let him honor his neighbor.\" (Muslim) This winter that can be something very simple: clearing the snow in front of an elderly neighbor's house, knocking on the door and asking if they need anything from the store."
+      },
+      {
+        bs: "Poslanik je prenio da će Allah na Sudnjem danu reći: \"Sine Ademov, bio sam bolestan, a ti Me nisi obišao.\" Čovjek će reći: \"Gospodaru, kako da Te obiđem, a Ti si Gospodar svjetova?\" Allah će reći: \"Zar nisi znao da je Moj rob taj i taj bio bolestan, a ti ga nisi obišao? Zar nisi znao da bi Me, da si ga obišao, kod njega našao?\" (Muslim)",
+        en: "The Prophet told us that on the Day of Resurrection Allah will say: \"O son of Adam, I was sick and you did not visit Me.\" The man will say: \"My Lord, how could I visit You, when You are the Lord of the worlds?\" Allah will say: \"Did you not know that My servant so-and-so was sick, and you did not visit him? Did you not know that had you visited him, you would have found Me with him?\" (Muslim)"
+      },
+      {
+        bs: "Ako primijetimo da nekoga nema na džumi već nekoliko sedmica, nemojmo samo pomisliti da je zauzet. Nazovimo ga, posjetimo ga. Jedan poziv u hladnoj zimskoj večeri može nekome biti najtopliji trenutak sedmice.",
+        en: "If we notice that someone has been missing from Jumu'ah for a few weeks, let us not simply assume they are busy. Let us call them, let us visit them. One phone call on a cold winter evening can be the warmest moment of someone's week."
+      },
+      {
+        arabic: "وَيُطْعِمُونَ ٱلطَّعَامَ عَلَىٰ حُبِّهِۦ مِسْكِينًا وَيَتِيمًا وَأَسِيرًا ﴿٨﴾ إِنَّمَا نُطْعِمُكُمْ لِوَجْهِ ٱللَّهِ لَا نُرِيدُ مِنكُمْ جَزَآءً وَلَا شُكُورًا ﴿٩﴾",
+        arabic_ref: "Al-Insan 76:8-9",
+        arabic_url: "https://quran.com/76/8-9",
+        bs: "Allah, dželle šanuhu, opisuje dobre ljude: \"I hranu daju, iako je i sami vole, siromahu i siročetu i zarobljeniku: 'Mi vas hranimo samo radi Allahovog lica, ne želimo od vas ni nagrade ni zahvale.'\"",
+        en: "Allah, exalted is He, describes the righteous: \"And they give food in spite of love for it to the needy, the orphan, and the captive, saying: 'We feed you only for the countenance of Allah. We wish not from you reward or gratitude.'\""
+      },
+      {
+        bs: "Daju, a ne traže ni hvala. Pomažimo tiho i s poštovanjem, da se niko ne osjeti poniženim: topao obrok, zimska jakna koju naša djeca više ne nose, vožnja do doktora. Ako znate nekoga ko je u potrebi, a stidi se reći, javite imamu ili odboru, diskretno.",
+        en: "They give, and they do not even ask for thanks. Let us help quietly and with respect, so that no one feels humbled: a warm meal, a winter coat our children have outgrown, a ride to the doctor. If you know someone in need who is too shy to say so, let the imam or the board know, discreetly."
+      },
+      {
+        bs: "Poslanik, sallallahu alejhi ve sellem, je rekao: \"Milostivima se smiluje Milostivi. Smilujte se onima na Zemlji, smilovat će vam se Onaj na nebu.\" (Tirmizi)",
+        en: "The Prophet, peace and blessings be upon him, said: \"The merciful are shown mercy by the Most Merciful. Be merciful to those on earth, and the One above the heavens will have mercy on you.\" (Tirmidhi)"
+      },
+      {
+        bs: "Zato vas molim za jednu stvar ove sedmice: odaberite jednu osobu, starijeg komšiju, bolesnog brata, novu porodicu ili nekoga ko živi sam, i donesite mu malo topline. Posjetom, pozivom, obrokom ili samo selamom i osmijehom. Ako svako od nas to uradi, ove zime niko među nama neće biti sam.",
+        en: "So I ask you for one thing this week: choose one person, an elderly neighbor, a sick brother, a new family or someone who lives alone, and bring them a little warmth. A visit, a call, a meal, or simply a greeting and a smile. If each of us does this, no one among us will be alone this winter."
+      },
+      {
+        bs: "Allahu naš, zagrij naša srca milošću. Izliječi naše bolesnike, utješi usamljene, nahrani gladne i obuci one kojima je hladno. Učini nas dobrim komšijama i daj da nas nađeš tamo gdje je Tvoja milost. Amin.",
+        en: "O Allah, warm our hearts with mercy. Heal our sick, comfort the lonely, feed the hungry and clothe those who are cold. Make us good neighbors, and let us be found wherever Your mercy is. Ameen."
+      }
+  ]
+});
