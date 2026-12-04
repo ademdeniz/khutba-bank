@@ -654,7 +654,7 @@ window.KHUTBAS.push({
   id: "toplina-u-zimi",
   title_bs: "Toplina u Zimi",
   title_en: "Warmth in Winter",
-  date: "2026-12-04",
+  date: "2026-12-11",
   source: "Original",
   source_url: "",
   tags: ["community", "neighbours", "mercy", "winter"],
@@ -718,6 +718,74 @@ window.KHUTBAS.push({
       {
         bs: "Allahu naš, zagrij naša srca milošću. Izliječi naše bolesnike, utješi usamljene, nahrani gladne i obuci one kojima je hladno. Učini nas dobrim komšijama i daj da nas nađeš tamo gdje je Tvoja milost. Amin.",
         en: "O Allah, warm our hearts with mercy. Heal our sick, comfort the lonely, feed the hungry and clothe those who are cold. Make us good neighbors, and let us be found wherever Your mercy is. Ameen."
+      }
+  ]
+});
+
+window.KHUTBAS.push({
+  id: "redzeb-dolazi",
+  title_bs: "Redžeb Dolazi",
+  title_en: "Rajab Is Coming",
+  date: "2026-12-04",
+  source: "Original",
+  source_url: "",
+  tags: ["rajab", "ramadan", "tawbah", "iman"],
+  references: [
+    { label: "Sahih al-Bukhari 4662", url: "https://sunnah.com/bukhari:4662" },
+    { label: "Sunan an-Nasa'i 2357", url: "https://sunnah.com/nasai:2357" },
+    { label: "Sahih al-Bukhari 1969", url: "https://sunnah.com/bukhari:1969" },
+    { label: "Sahih al-Bukhari 6464", url: "https://sunnah.com/bukhari:6464" }
+  ],
+  rows: [
+      {
+        bs: "Elhamdulillah, hvala Allahu koji je odredio vrijeme i dao nekim danima i mjesecima posebnu vrijednost, da bismo se u njima vraćali Njemu. Neka su salavat i selam na našeg Poslanika Muhammeda, na njegovu porodicu i ashabe.",
+        en: "All praise is due to Allah, who measured out time and gave certain days and months a special worth, so that in them we would return to Him. May peace and blessings be upon our Prophet Muhammad, upon his family and his companions."
+      },
+      {
+        bs: "Draga braćo i sestre, inšallah, idućih dana počinje mjesec redžeb. U našem narodu redžeb, ša'ban i ramazan zovu se \"tri mjeseca\". Danas je posljednja džuma prije redžeba. Kao što zemljoradnik ne čeka žetvu da bi tek onda posijao, ni mi ne smijemo čekati prvu noć ramazana da bismo se počeli pripremati.",
+        en: "Dear brothers and sisters, inshaAllah, in the coming days the month of Rajab begins. Among our people, Rajab, Sha'ban and Ramadan are called \"the three months\". Today is the last Jumu'ah before Rajab. Just as a farmer does not wait for the harvest before he sows, we cannot wait for the first night of Ramadan to begin preparing."
+      },
+      {
+        arabic: "إِنَّ عِدَّةَ ٱلشُّهُورِ عِندَ ٱللَّهِ ٱثْنَا عَشَرَ شَهْرًا فِى كِتَـٰبِ ٱللَّهِ يَوْمَ خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ مِنْهَآ أَرْبَعَةٌ حُرُمٌ ۚ ذَٰلِكَ ٱلدِّينُ ٱلْقَيِّمُ ۚ فَلَا تَظْلِمُوا۟ فِيهِنَّ أَنفُسَكُمْ",
+        arabic_ref: "At-Tawbah 9:36",
+        arabic_url: "https://quran.com/9/36",
+        bs: "Allah, dželle šanuhu, kaže: \"Broj mjeseci kod Allaha je dvanaest, u Allahovoj Knjizi, od dana kada je nebesa i Zemlju stvorio, a od njih su četiri sveta. To je ispravna vjera, zato se u njima ne ogrješujte o sebe.\"",
+        en: "Allah, exalted is He, says: \"Indeed, the number of months with Allah is twelve months in the register of Allah from the day He created the heavens and the earth; of these, four are sacred. That is the correct religion, so do not wrong yourselves during them.\""
+      },
+      {
+        bs: "Poslanik, sallallahu alejhi ve sellem, objasnio je koji su to mjeseci: \"Godina ima dvanaest mjeseci, od kojih su četiri sveta: tri uzastopna, zul-ka'de, zul-hidždže i muharrem, i redžeb, koji je između džumade i ša'bana.\" (Buhari) Redžeb je, dakle, jedan od četiri mjeseca koje je Allah učinio svetim.",
+        en: "The Prophet, peace and blessings be upon him, explained which months these are: \"The year is twelve months, of which four are sacred: three in succession, Dhul-Qa'dah, Dhul-Hijjah and Muharram, and Rajab, which comes between Jumada and Sha'ban.\" (Bukhari) Rajab, then, is one of the four months that Allah made sacred."
+      },
+      {
+        bs: "I pogledajte šta Allah traži od nas u ovim mjesecima: \"Ne ogrješujte se u njima o sebe.\" Svaki grijeh je nepravda prema samom sebi. Zato je redžeb vrijeme da zastanemo, da se pokajemo i da očistimo ono što se u nama nakupilo tokom godine. O redžebu kruže i mnoge priče o posebnim nagradama za određene ibadete, a mnoge od njih nisu vjerodostojne. Ne trebaju nam. Dovoljno je ono što je sigurno: čuvati se grijeha, činiti više dobra i pripremati srce za ramazan.",
+        en: "And look at what Allah asks of us in these months: \"Do not wrong yourselves during them.\" Every sin is a wrong we do to ourselves. So Rajab is a time to pause, to repent, and to clear away what has built up inside us over the year. Many stories circulate about special rewards for particular acts of worship in Rajab, and many of them are not authentic. We do not need them. What is certain is enough: guard against sin, do more good, and prepare the heart for Ramadan."
+      },
+      {
+        bs: "Usame ibn Zejd je upitao Poslanika zašto toliko posti u ša'banu. Poslanik je odgovorio: \"To je mjesec koji ljudi zanemaruju, između redžeba i ramazana. U njemu se djela uzdižu Gospodaru svjetova, pa volim da se moja djela uzdignu dok postim.\" (Nesai) A Aiša, radijallahu anha, kaže da ga nije vidjela da u ijednom mjesecu, osim ramazana, posti više nego u ša'banu. (Buhari)",
+        en: "Usama ibn Zayd asked the Prophet why he fasted so much in Sha'ban. The Prophet answered: \"That is a month people neglect, between Rajab and Ramadan. In it deeds are raised up to the Lord of the worlds, and I love for my deeds to be raised while I am fasting.\" (Nasa'i) And Aisha, may Allah be pleased with her, said she never saw him fast more in any month, apart from Ramadan, than in Sha'ban. (Bukhari)"
+      },
+      {
+        bs: "Poslanik se, dakle, pripremao. Nije ulazio u ramazan nespreman. Ramazan je za njega bio vrhunac puta koji počinje mnogo ranije.",
+        en: "The Prophet, then, prepared. He did not enter Ramadan unready. For him, Ramadan was the summit of a road that begins much earlier."
+      },
+      {
+        arabic: "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ ۖ وَٱتَّقُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ خَبِيرٌۢ بِمَا تَعْمَلُونَ",
+        arabic_ref: "Al-Hashr 59:18",
+        arabic_url: "https://quran.com/59/18",
+        bs: "Allah, dželle šanuhu, kaže: \"O vjernici, bojte se Allaha, i neka svaki čovjek gleda šta je za sutra pripremio! I bojte se Allaha, jer Allah dobro zna ono što radite.\"",
+        en: "Allah, exalted is He, says: \"O you who have believed, fear Allah. And let every soul look to what it has put forth for tomorrow, and fear Allah. Indeed, Allah is Aware of what you do.\""
+      },
+      {
+        bs: "Zato vam predlažem jedan jednostavan plan za ova tri mjeseca. Redžeb neka bude mjesec čišćenja: tevbe, vraćanja dugova i popravljanja odnosa s ljudima s kojima smo se posvađali. Ša'ban neka bude mjesec gradnje: nekoliko dobrovoljnih dana posta, makar jedna stranica Kur'ana svaki dan. A ramazan će onda biti mjesec žetve, a ne mjesec u kojem tek počinjemo.",
+        en: "So I suggest one simple plan for these three months. Let Rajab be a month of cleansing: repentance, paying back debts, and mending relations with those we have fallen out with. Let Sha'ban be a month of building: a few days of voluntary fasting, at least one page of the Qur'an every day. Then Ramadan will be a month of harvest, not the month in which we only begin."
+      },
+      {
+        bs: "I jedna konkretna stvar za ovu sedmicu: zapišite jedan grijeh koji želite ostaviti i jedno dobro djelo koje želite početi. Malo je, ali Poslanik je rekao da je Allahu najdraže djelo ono koje je stalno, makar bilo i malo. (Buhari) Ako to dvoje ponesete od redžeba do ramazana, ući ćete u ramazan kao drugačiji ljudi.",
+        en: "And one specific thing for this week: write down one sin you want to leave and one good deed you want to begin. It is little, but the Prophet said that the deed most beloved to Allah is the one done regularly, even if it is small. (Bukhari) If you carry those two from Rajab to Ramadan, you will enter Ramadan a different person."
+      },
+      {
+        bs: "Allahu naš, blagoslovi nam redžeb i ša'ban, i dovedi nas do ramazana zdrave, čista srca i spremne. Oprosti nam ono što smo propustili i pomozi nam da iskoristimo vrijeme koje nam je ostalo. Amin.",
+        en: "O Allah, bless Rajab and Sha'ban for us, and bring us to Ramadan in good health, with clean hearts, and ready. Forgive us what we have let slip, and help us make good use of the time we have left. Ameen."
       }
   ]
 });
