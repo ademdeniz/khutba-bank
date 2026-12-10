@@ -654,7 +654,7 @@ window.KHUTBAS.push({
   id: "toplina-u-zimi",
   title_bs: "Toplina u Zimi",
   title_en: "Warmth in Winter",
-  date: "2026-12-11",
+  date: "2026-12-18",
   source: "Original",
   source_url: "",
   tags: ["community", "neighbours", "mercy", "winter"],
@@ -786,6 +786,78 @@ window.KHUTBAS.push({
       {
         bs: "Allahu naš, blagoslovi nam redžeb i ša'ban, i dovedi nas do ramazana zdrave, čista srca i spremne. Oprosti nam ono što smo propustili i pomozi nam da iskoristimo vrijeme koje nam je ostalo. Amin.",
         en: "O Allah, bless Rajab and Sha'ban for us, and bring us to Ramadan in good health, with clean hearts, and ready. Forgive us what we have let slip, and help us make good use of the time we have left. Ameen."
+      }
+  ]
+});
+
+window.KHUTBAS.push({
+  id: "alat-u-nasim-rukama",
+  title_bs: "Alat u Našim Rukama",
+  title_en: "A Tool in Our Hands",
+  date: "2026-12-11",
+  source: "Original",
+  source_url: "",
+  tags: ["knowledge", "technology", "amanah"],
+  references: [
+    { label: "Sahih Muslim 2699", url: "https://sunnah.com/muslim:2699a" },
+    { label: "Sahih al-Bukhari 3584", url: "https://sunnah.com/bukhari:3584" },
+    { label: "Jami' at-Tirmidhi 2417", url: "https://sunnah.com/tirmidhi:2417" },
+    { label: "Sahih Muslim 2722", url: "https://sunnah.com/muslim:2722" }
+  ],
+  rows: [
+      {
+        bs: "Elhamdulillah, hvala Allahu koji je perom poučio i čovjeka naučio onome što nije znao. Neka su salavat i selam na našeg Poslanika Muhammeda, na njegovu porodicu i ashabe.",
+        en: "All praise is due to Allah, who taught by the pen and taught humankind what it did not know. May peace and blessings be upon our Prophet Muhammad, upon his family and his companions."
+      },
+      {
+        bs: "Draga braćo i sestre, prije hutbe jedna kratka obavijest. Posljednjih nekoliko mjeseci radio sam na aplikaciji koju sam nazvao Minber Translate, i sada su u našoj džamiji postavljeni ekrani. Od danas će se hutba govoriti samo na bosanskom jeziku, a na ekranima će teći simultani prijevod: na jednom ekranu na engleski, a na drugom na arapski jezik. Tako niko ko dođe u našu džamiju, kojim god jezikom govorio, neće ostati bez poruke džume. Molim Allaha da to primi i da nam svima bude od koristi.",
+        en: "Dear brothers and sisters, one short announcement before the khutbah. For the past few months I have been working on an app I call Minber Translate, and screens have now been installed here in our masjid. From today the khutbah will be spoken only in Bosnian, and a simultaneous translation will run on the screens: English on one screen and Arabic on the other. That way no one who comes to our masjid, whatever language they speak, will go without the message of Jumu'ah. I ask Allah to accept it and to make it of benefit to all of us."
+      },
+      {
+        bs: "I upravo o tome želim danas govoriti: o znanju, o napretku i o tome kako koristimo ono što nam je Allah dao. Jer ni ova aplikacija ni ovi ekrani nisu sami po sebi ni dobri ni loši. Sve zavisi od toga čemu služe.",
+        en: "And that is exactly what I want to talk about today: knowledge, progress, and how we use what Allah has given us. Because neither this app nor these screens are good or bad in themselves. It all depends on what they serve."
+      },
+      {
+        arabic: "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ ﴿١﴾ خَلَقَ ٱلْإِنسَـٰنَ مِنْ عَلَقٍ ﴿٢﴾ ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ ﴿٣﴾ ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ ﴿٤﴾ عَلَّمَ ٱلْإِنسَـٰنَ مَا لَمْ يَعْلَمْ ﴿٥﴾",
+        arabic_ref: "Al-'Alaq 96:1-5",
+        arabic_url: "https://quran.com/96/1-5",
+        bs: "Prve riječi Kur'ana objavljene Poslaniku, sallallahu alejhi ve sellem, bile su: \"Čitaj, u ime Gospodara tvoga koji stvara, stvara čovjeka od ugruška! Čitaj, a Gospodar tvoj je najplemenitiji, koji je perom poučio, poučio čovjeka onome što nije znao.\"",
+        en: "The first words of the Qur'an revealed to the Prophet, peace and blessings be upon him, were: \"Read in the name of your Lord who created, created man from a clinging substance. Read, and your Lord is the Most Generous, who taught by the pen, taught man that which he knew not.\""
+      },
+      {
+        bs: "Razmislite o tome. Prva riječ objave nije bila \"klanjaj\" ni \"posti\", nego \"čitaj\". I već u tih prvih pet ajeta spominje se pero, a pero je bilo tehnologija toga vremena. Allah nam od prvog dana poručuje da je znanje dar, i da se znanje prenosi alatima koje čovjek koristi.",
+        en: "Think about that. The first word of revelation was not \"pray\" or \"fast\", but \"read\". And already in those first five verses the pen is mentioned, and the pen was the technology of its time. From the very first day, Allah tells us that knowledge is a gift, and that knowledge is carried by the tools people use."
+      },
+      {
+        arabic: "وَقُل رَّبِّ زِدْنِى عِلْمًا",
+        arabic_ref: "Ta-Ha 20:114",
+        arabic_url: "https://quran.com/20/114",
+        bs: "Allah je i samom Poslaniku naredio da traži više znanja: \"I reci: Gospodaru moj, povećaj mi znanje!\" Ako je Poslaniku, koji je primao objavu, naređeno da moli za više znanja, šta tek reći za nas?",
+        en: "Allah commanded the Prophet himself to seek more knowledge: \"And say: My Lord, increase me in knowledge.\" If the Prophet, who was receiving revelation, was told to ask for more knowledge, what then of us?"
+      },
+      {
+        bs: "Poslanik je rekao: \"Ko krene putem tražeći znanje, Allah će mu time olakšati put do Dženneta.\" (Muslim) Muslimani su to shvatili ozbiljno. Kroz stoljeća su gradili biblioteke i bolnice, prevodili knjige drugih naroda i razvijali matematiku, astronomiju i medicinu. Od imena muslimanskog učenjaka El-Havarizmija dolazi riječ algoritam, a na algoritmima danas radi svaki računar i svaki telefon u vašem džepu.",
+        en: "The Prophet said: \"Whoever takes a path seeking knowledge, Allah will make easy for him, through it, a path to Paradise.\" (Muslim) Muslims took this seriously. Over the centuries they built libraries and hospitals, translated the books of other nations, and advanced mathematics, astronomy and medicine. From the name of the Muslim scholar al-Khwarizmi comes the word algorithm, and algorithms are what every computer and every phone in your pocket runs on today."
+      },
+      {
+        bs: "Ni Poslanik nije odbijao korisnu novinu. Džabir ibn Abdullah prenosi da je Poslanik petkom držao hutbu stojeći pored jednog palminog stabla. Neko od ensarija mu je rekao: \"Allahov Poslaniče, hoćemo li ti napraviti minber?\" Odgovorio je: \"Ako hoćete.\" I napravili su mu minber. (Buhari) Minber je tada bio novina, da ga ljudi bolje vide i čuju. I ova aplikacija zato nosi to ime: da poruka s minbera stigne do svakog srca.",
+        en: "The Prophet himself did not turn away a useful new thing. Jabir ibn Abdullah reported that on Fridays the Prophet used to give the khutbah standing beside a palm tree. Someone from the Ansar said to him: \"O Messenger of Allah, shall we make you a minbar?\" He answered: \"If you wish.\" And so they made him a minbar. (Bukhari) The minbar was something new back then, so that people could see and hear him better. That is why this app carries the same name: so that the message from the minbar reaches every heart."
+      },
+      {
+        bs: "Ali isto pero kojim se piše Kur'an može napisati i laž. Isti telefon na kojem slušamo Kur'an, učimo dove i čujemo se s roditeljima u Bosni može nas odvesti u haram, u ogovaranje i u sate izgubljenog vremena. Nož u rukama hirurga spašava život, a u rukama zločinca ga oduzima. Pitanje nikada nije samo šta imamo, nego kako to koristimo. Sve što imamo je emanet od Allaha, a ne naše vlasništvo.",
+        en: "But the same pen that writes the Qur'an can also write a lie. The same phone on which we listen to the Qur'an, learn du'as and talk with our parents back home can lead us into haram, into backbiting, and into hours of wasted time. A knife in a surgeon's hand saves a life, and in a criminal's hand it takes one. The question is never only what we have, but how we use it. Everything we have is a trust from Allah, not our own property."
+      },
+      {
+        bs: "Poslanik je rekao: \"Neće se pomjeriti stopala roba na Sudnjem danu dok ne bude upitan o svom životu, u čemu ga je proveo, o svom znanju, šta je s njim uradio, o svom imetku, odakle ga je stekao i u šta ga je potrošio, i o svom tijelu, u čemu ga je istrošio.\" (Tirmizi) Primijetite: nećemo biti pitani samo koliko smo znali, nego šta smo s tim znanjem uradili. To vrijedi i za naše telefone, naše ekrane i vrijeme koje pred njima provodimo.",
+        en: "The Prophet said: \"The feet of a servant will not move on the Day of Resurrection until he is asked about his life, how he spent it; about his knowledge, what he did with it; about his wealth, where he earned it and how he spent it; and about his body, how he wore it out.\" (Tirmidhi) Notice: we will not only be asked how much we knew, but what we did with what we knew. The same is true of our phones, our screens, and the time we spend in front of them."
+      },
+      {
+        bs: "Zato, braćo i sestre, ne bojmo se napretka i ne zatvarajmo se pred njim. Učimo, i mi i naša djeca: jezike, zanate, nauku i tehnologiju, a uz sve to i svoju vjeru. Uzmimo ono što je dobro, odakle god dolazilo, a ostavimo ono što je loše, koliko god bilo popularno. A za ovu sedmicu jedna konkretna stvar: pogledajte koliko vremena dnevno provodite na telefonu, i od toga odvojite makar deset minuta za nešto što vam koristi: za Kur'an, za dobru knjigu ili za razgovor s djecom. Roditelji, znajte šta vaša djeca gledaju i s kim razgovaraju.",
+        en: "So, brothers and sisters, let us not fear progress or close ourselves off from it. Let us learn, we and our children: languages, trades, science and technology, and alongside all of it, our faith. Let us take what is good, wherever it comes from, and leave what is bad, however popular it is. And one specific thing for this week: look at how much time you spend on your phone each day, and set aside at least ten minutes of it for something that benefits you: the Qur'an, a good book, or a conversation with your children. Parents, know what your children are watching and who they are talking to."
+      },
+      {
+        bs: "Poslanik je u dovi govorio: \"Allahu moj, utječem Ti se od znanja koje ne koristi.\" (Muslim) Allahu naš, uvećaj nam korisno znanje, pomozi nam da sve što nam daješ koristimo na dobro, i sačuvaj nas i našu djecu od onoga što nam šteti. Primi naš trud u ovoj džamiji i učini ga korisnim za svakoga ko u nju uđe. Amin.",
+        en: "The Prophet used to say in his supplication: \"O Allah, I seek refuge in You from knowledge that does not benefit.\" (Muslim) O Allah, increase us in beneficial knowledge, help us use everything You give us for good, and protect us and our children from what harms us. Accept our efforts in this masjid and make them a benefit for everyone who enters it. Ameen."
       }
   ]
 });
