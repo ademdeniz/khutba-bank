@@ -861,3 +861,67 @@ window.KHUTBAS.push({
       }
   ]
 });
+
+window.KHUTBAS.push({
+  id: "sve-ima-svoje-zasto",
+  title_bs: "Sve Ima Svoje \"Zašto\"",
+  title_en: "Everything Has Its \"Why\"",
+  date: "2026-12-25",
+  source: "Original",
+  source_url: "",
+  tags: ["salah", "ramadan", "family", "rajab"],
+  references: [
+    { label: "Jami' at-Tirmidhi 413", url: "https://sunnah.com/tirmidhi:413" },
+    { label: "Sahih Muslim 656", url: "https://sunnah.com/muslim:656a" },
+    { label: "Sunan Abi Dawud 561", url: "https://sunnah.com/abudawud:561" },
+    { label: "Sahih al-Bukhari 553", url: "https://sunnah.com/bukhari:553" }
+  ],
+  rows: [
+      {
+        bs: "Elhamdulillah, hvala Allahu koji nam je propisao namaz kao svjetlo i kao odmor za dušu. Neka su salavat i selam na našeg Poslanika Muhammeda, na njegovu porodicu i ashabe.",
+        en: "All praise is due to Allah, who prescribed the prayer for us as a light and as rest for the soul. May peace and blessings be upon our Prophet Muhammad, upon his family and his companions."
+      },
+      {
+        bs: "Draga braćo, nalazimo se u mjesecu redžebu, a ramazan je sve bliže. Danas vas ne želim pitati da li klanjamo, nego zašto klanjamo, i šta gubimo kada ne klanjamo. Šejhu Abdulhamidu Kišku, poznatom egipatskom vaizu, pripisuju se ove riječi:",
+        en: "Dear brothers, we are in the month of Rajab, and Ramadan is drawing closer. Today I do not want to ask you whether we pray, but why we pray, and what we lose when we do not. These words are attributed to Shaykh Abdul Hamid Kishk, the well-known Egyptian preacher:"
+      },
+      {
+        bs: "\"Ko ostavi sabah namaz, na njegovom licu nema svjetlosti. Ko ostavi podne namaz, u nafaki nema berićeta. Ko ostavi ikindiju namaz, u tijelu nema snage. Ko ostavi akšam namaz, u djeci neće naći plodova života. A ko ostavi jaciju namaz, taj se ni spavajući neće odmoriti.\"",
+        en: "\"Whoever abandons the Fajr prayer, there is no light in his face. Whoever abandons the Dhuhr prayer, there is no blessing in his provision. Whoever abandons the Asr prayer, there is no strength in his body. Whoever abandons the Maghrib prayer will not find the fruits of life in his children. And whoever abandons the Isha prayer will find no rest even in his sleep.\""
+      },
+      {
+        bs: "Ovo nisu riječi Poslanika, sallallahu alejhi ve sellem, i ne uzimamo ih kao obećanje. To su riječi čovjeka koji je razmišljao o namazu. Ali one nas podsjećaju na nešto istinito: svaki namaz ima svoje zašto. A Poslanik je rekao: \"Prvo za šta će rob biti pitan na Sudnjem danu je namaz. Ako bude ispravan, uspio je i spasio se, a ako bude manjkav, propao je i izgubio.\" (Tirmizi, 413)",
+        en: "These are not the words of the Prophet, peace and blessings be upon him, and we do not take them as a promise. They are the words of a man who reflected on the prayer. But they remind us of something true: every prayer has its why. And the Prophet said: \"The first thing a servant will be called to account for on the Day of Resurrection is his prayer. If it is sound, he has succeeded and is saved, and if it is deficient, he has failed and lost.\" (Tirmidhi, 413)"
+      },
+      {
+        bs: "Sabah i jacija su namazi tame. Klanjaju se kada je najteže: kada je postelja topla, a vani mrak i hladnoća. Zato je i nagrada za njih posebna. Poslanik je rekao: \"Ko klanja jaciju u džematu, kao da je proveo pola noći u namazu, a ko klanja i sabah u džematu, kao da je cijelu noć klanjao.\" (Muslim, 656) Zamislite: spavaš, a Allah ti piše kao da si cijelu noć proveo u ibadetu. To je pravi odmor. I rekao je: \"Obradujte one koji po mraku idu u džamije potpunim svjetlom na Sudnjem danu.\" (Ebu Davud, 561) Eto svjetla na licu.",
+        en: "Fajr and Isha are the prayers of darkness. They are prayed when it is hardest: when the bed is warm and outside it is dark and cold. That is why their reward is special. The Prophet said: \"Whoever prays Isha in congregation, it is as if he spent half the night in prayer, and whoever also prays Fajr in congregation, it is as if he prayed the whole night.\" (Muslim, 656) Imagine: you sleep, and Allah records it as if you spent the whole night in worship. That is true rest. And he said: \"Give glad tidings to those who walk to the mosques in darkness of complete light on the Day of Resurrection.\" (Abu Dawud, 561) There is the light in the face."
+      },
+      {
+        bs: "Podne i ikindija dolaze usred dana, kada smo na poslu, u školi, u prodavnici, u žurbi. Tada nam se čini da nemamo vremena. A Poslanik je o ikindiji rekao: \"Ko ostavi ikindiju namaz, propala su mu djela.\" (Buhari, 553) Deset minuta za namaz ne uzima nam ništa od nafake. Nafaku daje Allah, a ne sat koji smo uzeli od namaza.",
+        en: "Dhuhr and Asr come in the middle of the day, when we are at work, at school, at the store, in a hurry. That is when we feel we have no time. Yet the Prophet said about Asr: \"Whoever abandons the Asr prayer, his deeds are lost.\" (Bukhari, 553) Ten minutes for prayer takes nothing away from our provision. Provision comes from Allah, not from the hour we took away from prayer."
+      },
+      {
+        arabic: "وَأْمُرْ أَهْلَكَ بِٱلصَّلَوٰةِ وَٱصْطَبِرْ عَلَيْهَا ۖ لَا نَسْـَٔلُكَ رِزْقًا ۖ نَّحْنُ نَرْزُقُكَ ۗ وَٱلْعَـٰقِبَةُ لِلتَّقْوَىٰ",
+        arabic_ref: "Ta-Ha 20:132",
+        arabic_url: "https://quran.com/20/132",
+        bs: "Allah, dželle šanuhu, kaže: \"I naređuj svojoj porodici da obavlja namaz, i istraj u tome! Mi od tebe ne tražimo opskrbu, Mi tebe opskrbljujemo, a lijep kraj pripada onima koji su bogobojazni.\"",
+        en: "Allah, exalted is He, says: \"And enjoin prayer upon your family and be steadfast in it. We ask you for no provision; We provide for you. And the good outcome is for righteousness.\""
+      },
+      {
+        bs: "Pogledajte kako ovaj ajet spaja porodicu i nafaku. Akšam je vrijeme kada je porodica kod kuće. Djeca neće naučiti namaz iz naših riječi, nego iz onoga što vide. Kada vide oca koji ustaje od večere da klanja akšam, to je lekcija koju im nijedna škola ne može dati. To su plodovi u djeci.",
+        en: "Look at how this verse brings family and provision together. Maghrib is the time when the family is at home. Children will not learn the prayer from our words, but from what they see. When they see their father get up from dinner to pray Maghrib, that is a lesson no school can give them. Those are the fruits in our children."
+      },
+      {
+        bs: "Zato, braćo, pred ramazan uradimo jednu iskrenu procjenu. Koji je od pet namaza moj najslabiji? Onaj koji najčešće propustim ili klanjam na brzinu? U redžebu popravimo baš taj jedan namaz. U ša'banu dodajmo sunnete. I kada dođe ramazan, nećemo počinjati od nule, nego ćemo nastaviti ono što smo već započeli.",
+        en: "So, brothers, before Ramadan let us make one honest assessment. Which of the five prayers is my weakest? The one I miss most often, or pray in a rush? In Rajab, let us fix that one prayer. In Sha'ban, let us add the sunnah prayers. And when Ramadan comes, we will not be starting from zero, but continuing what we have already begun."
+      },
+      {
+        arabic: "رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ",
+        arabic_ref: "Ibrahim 14:40",
+        arabic_url: "https://quran.com/14/40",
+        bs: "Završimo dovom Ibrahima, alejhis-selam: \"Gospodaru moj, učini da ja i potomci moji namaz obavljamo; Gospodaru naš, i primi moju molbu!\" Allahu naš, učini nas od onih koji namaz čuvaju, i nas i našu djecu, i dovedi nas do ramazana spremne. Amin.",
+        en: "Let us close with the du'a of Ibrahim, peace be upon him: \"My Lord, make me an establisher of prayer, and from my descendants. Our Lord, and accept my supplication.\" O Allah, make us among those who guard their prayer, we and our children, and bring us to Ramadan ready. Ameen."
+      }
+  ]
+});
