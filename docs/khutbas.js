@@ -654,7 +654,7 @@ window.KHUTBAS.push({
   id: "toplina-u-zimi",
   title_bs: "Toplina u Zimi",
   title_en: "Warmth in Winter",
-  date: "2026-12-25",
+  date: "2027-01-01",
   source: "Original",
   source_url: "",
   tags: ["community", "neighbours", "mercy", "winter"],
@@ -922,6 +922,61 @@ window.KHUTBAS.push({
         arabic_url: "https://quran.com/14/40",
         bs: "Završimo dovom Ibrahima, alejhis-selam: \"Gospodaru moj, učini da ja i potomci moji namaz obavljamo; Gospodaru naš, i primi moju molbu!\" Allahu naš, učini nas od onih koji namaz čuvaju, i nas i našu djecu, i dovedi nas do ramazana spremne. Amin.",
         en: "Let us close with the du'a of Ibrahim, peace be upon him: \"My Lord, make me an establisher of prayer, and from my descendants. Our Lord, and accept my supplication.\" O Allah, make us among those who guard their prayer, we and our children, and bring us to Ramadan ready. Ameen."
+      }
+  ]
+});
+
+window.KHUTBAS.push({
+  id: "mrznja-nas-nece-voditi",
+  title_bs: "Mržnja Nas Neće Voditi",
+  title_en: "Hate Will Not Lead Us",
+  date: "2026-12-25",
+  source: "Original",
+  source_url: "",
+  tags: ["islamophobia", "justice", "community", "dawah"],
+  references: [
+    { label: "Sahih al-Bukhari 3231", url: "https://sunnah.com/bukhari:3231" },
+    { label: "Sahih al-Bukhari 6114", url: "https://sunnah.com/bukhari:6114" }
+  ],
+  rows: [
+      {
+        bs: "Elhamdulillah, hvala Allahu, Pravednom i Milostivom, koji nam je naredio pravdu i u miru i u ljutnji. Neka su salavat i selam na našeg Poslanika Muhammeda, na njegovu porodicu i ashabe.",
+        en: "All praise is due to Allah, the Just and the Merciful, who commanded us to be just both in peace and in anger. May peace and blessings be upon our Prophet Muhammad, upon his family and his companions."
+      },
+      {
+        bs: "Draga braćo, srce nas boli zbog vijesti iz Milwaukeeja. Samo nekoliko mjeseci nakon napada u San Diegu, ponovo su ubijeni ljudi koji nisu uradili ništa osim što su došli da klanjaju. Uz to, podmetnuti požari u Teksasu i prijetnje stotinama džamija i islamskih centara širom Amerike. Inna lillahi ve inna ilejhi radži'un. Neka se Allah smiluje ubijenima, neka izliječi ranjene i neka njihovim porodicama podari sabur.",
+        en: "Dear brothers, our hearts ache at the news from Milwaukee. Only a few months after the attack in San Diego, people have again been killed who did nothing but come to pray. On top of that, arson attacks in Texas, and threats against hundreds of mosques and Islamic centers across America. Inna lillahi wa inna ilayhi raji'un. May Allah have mercy on those who were killed, heal the wounded, and grant their families patience."
+      },
+      {
+        bs: "Islamofobija je stvarna. Nakon godina govora mržnje, muslimani su postali meta, ovdje i širom svijeta, i ni naše bogomolje više nisu pošteđene. Imamo pravo tražiti zaštitu i tražit ćemo je. Smatram da bi ispred svake džamije trebalo biti barem jedno policijsko vozilo, sve dok se ova mržnja širi kao kuga. I sami ćemo biti oprezniji. Ali danas želim govoriti o nečemu što je važnije od vrata i brava: o našim srcima.",
+        en: "Islamophobia is real. After years of hate speech, Muslims have become a target, here and around the world, and not even our places of worship are spared. We have the right to ask for protection, and we will ask for it. I believe there should be at least one police vehicle in front of every mosque for as long as this hatred keeps spreading like a plague. And we ourselves will be more careful. But today I want to speak about something more important than doors and locks: our hearts."
+      },
+      {
+        arabic: "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُونُوا۟ قَوَّٰمِينَ لِلَّهِ شُهَدَآءَ بِٱلْقِسْطِ ۖ وَلَا يَجْرِمَنَّكُمْ شَنَـَٔانُ قَوْمٍ عَلَىٰٓ أَلَّا تَعْدِلُوا۟ ۚ ٱعْدِلُوا۟ هُوَ أَقْرَبُ لِلتَّقْوَىٰ ۖ وَٱتَّقُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ خَبِيرٌۢ بِمَا تَعْمَلُونَ",
+        arabic_ref: "Al-Ma'idah 5:8",
+        arabic_url: "https://quran.com/5/8",
+        bs: "Allah, dželle šanuhu, kaže: \"O vjernici, budite postojani u ispunjavanju dužnosti prema Allahu i svjedočite pravedno! Neka vas mržnja prema nekim ljudima nikako ne navede da budete nepravedni! Budite pravedni, to je najbliže bogobojaznosti, i bojte se Allaha, jer Allah, zaista, zna ono što radite.\"",
+        en: "Allah, exalted is He, says: \"O you who have believed, be persistently standing firm for Allah, witnesses in justice, and do not let the hatred of a people prevent you from being just. Be just; that is nearer to righteousness. And fear Allah; indeed, Allah is Acquainted with what you do.\""
+      },
+      {
+        bs: "Mržnja uvijek traži dvije žrtve. Prvu pogađa metkom, a drugu pokušava pogoditi u srce. Želi da i mi počnemo mrziti, da se zatvorimo i da u svakom komšiji vidimo neprijatelja. Ako joj to dozvolimo, mržnja je pobijedila dva puta. Allah nam jasno kaže: ni tuđa mržnja ne smije nas odvesti od pravde.",
+        en: "Hatred always seeks two victims. The first it strikes with a bullet, and the second it tries to strike in the heart. It wants us to start hating too, to close ourselves off, and to see an enemy in every neighbor. If we allow that, hatred has won twice. Allah tells us clearly: not even the hatred of others may lead us away from justice."
+      },
+      {
+        bs: "Aiša, radijallahu anha, upitala je Poslanika, sallallahu alejhi ve sellem, da li je imao težih dana od Uhuda. Spomenuo je dan kada ga je jedan narod odbio, pa je otišao toliko ožalošćen da nije znao kuda ide. Tada mu je došao melek brda i ponudio da ih uništi. Poslanik je odgovorio: \"Ne, nego se nadam da će Allah iz njihovih potomaka izvesti ljude koji će obožavati samo Allaha i neće Mu ništa pripisivati.\" (Buhari, 3231) Ni najteži dan nije mu promijenio srce.",
+        en: "Aisha, may Allah be pleased with her, asked the Prophet, peace and blessings be upon him, whether he had ever faced a day harder than Uhud. He mentioned the day a people rejected him, and he walked away so overwhelmed with grief that he did not know where he was going. Then the angel of the mountains came to him and offered to destroy them. The Prophet answered: \"No, rather I hope that Allah will bring from their descendants people who will worship Allah alone and associate nothing with Him.\" (Bukhari, 3231) Not even his hardest day changed his heart."
+      },
+      {
+        bs: "I rekao je: \"Nije jak onaj ko druge obara, nego je jak onaj ko se savlada kada se naljuti.\" (Buhari, 6114) To je danas naša snaga: da ostanemo smireni, pravedni i čista srca. To nas uči ova lijepa vjera.",
+        en: "And he said: \"The strong one is not the one who overpowers others, but the one who controls himself when he is angry.\" (Bukhari, 6114) That is our strength today: to remain calm, just, and pure of heart. That is what this beautiful religion teaches us."
+      },
+      {
+        bs: "I još nešto. Mnogi ljudi o islamu i muslimanima uče samo s društvenih mreža i iz pristrasnih medija. Neka nas upoznaju uživo. Naša vrata su otvorena: ko ima pitanja o islamu, a ustručava se pitati, mi smo spremni sjesti, saslušati i iskreno razgovarati. Upoznajte svoje komšije, pozovite ih na kahvu ili u džamiju. Neka vide ono što mi znamo: da smo ljudi kao i oni, s porodicama, poslovima, nadama i brigama, i da smo uvijek spremni pomoći. Razumijevanje često počinje samo time što smo spremni razgovarati.",
+        en: "And one more thing. Many people learn about Islam and Muslims only from social media and from biased media. Let them get to know us in person. Our doors are open: anyone who has questions about Islam but hesitates to ask, we are ready to sit down, listen, and talk honestly. Get to know your neighbors, invite them for coffee or to the masjid. Let them see what we know: that we are people just like them, with families, jobs, hopes and worries, and that we are always ready to help. Understanding often begins simply with being willing to talk."
+      },
+      {
+        bs: "Allahu naš, smiluj se onima koji su ubijeni, izliječi ranjene i podari sabur njihovim porodicama. Čuvaj naše džamije i sve koji u njih ulaze. Očisti naša srca od mržnje i ne dozvoli da nas tuđe zlo promijeni. Učini nas svjetlom u ovom gradu. Amin.",
+        en: "O Allah, have mercy on those who were killed, heal the wounded, and grant their families patience. Protect our mosques and all who enter them. Purify our hearts of hatred, and do not let the evil of others change us. Make us a light in this city. Ameen."
       }
   ]
 });
