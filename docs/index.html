@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Khutba Bank</title>
-  <meta name="description" content="Bilingual (Bosnian / English) khutbas for the Bošnjačka Islamska Zajednica Erie.">
+  <title>Khutbah Library</title>
+  <meta name="description" content="A free library of khutbahs written by imams, for imams. Started by the Bošnjačka Islamska Zajednica Erie.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,9 +13,11 @@
 <body>
   <header class="site-header">
     <div class="wrap">
-      <h1>Khutba Bank — Bošnjačka Islamska Zajednica Erie</h1>
+      <h1>Khutbah Library</h1>
+      <p class="site-sub">Khutbahs from imams, for imams · started by the Bošnjačka Islamska Zajednica Erie</p>
       <nav class="tabs" role="tablist" aria-label="Sections">
         <a href="#all" role="tab" data-view="all">All Khutbas</a>
+        <a href="#about" role="tab" data-view="about">About</a>
         <a href="#style" role="tab" data-view="style">Style Guide</a>
         <a href="#sources" role="tab" data-view="sources">Sources</a>
       </nav>
@@ -35,6 +37,21 @@
         <p id="count" class="count" aria-live="polite"></p>
       </div>
       <div id="list" class="list"></div>
+    </section>
+
+    <!-- About: what the library is and how to use it -->
+    <section id="view-about" class="view prose" hidden>
+      <h2>About the Khutbah Library</h2>
+      <p>The Khutbah Library is a free library of khutbahs written by imams, for imams. It began with the khutbahs of the Bošnjačka Islamska Zajednica Erie, in Bosnian and English, and imams who use <a href="https://minbar-translate.com" target="_blank" rel="noopener">Minbar Translate</a> add their own, in the languages their mosques speak.</p>
+      <h3>How to use it</h3>
+      <ol class="rules">
+        <li><strong>Read freely.</strong> Every khutbah is open to everyone. Search by title, topic or any word, or tap a tag to see khutbahs on one theme.</li>
+        <li><strong>Sign in to copy and print.</strong> Imams and mosque admins of mosques using Minbar Translate sign in with their Minbar Translate account. The copied text always includes the author and the licence.</li>
+        <li><strong>Name the author.</strong> Khutbahs shared by imams are under the Creative Commons Attribution-NonCommercial 4.0 licence (CC BY-NC 4.0): you may deliver, translate and adapt them, as long as you name the author and don't sell them. Khutbahs adapted from KhutbahBank follow KhutbahBank's terms, shown under each one.</li>
+        <li><strong>Share your own.</strong> In Minbar Translate, open <em>Khutbahs</em> and choose <a href="https://minbar-translate.com/library-share" target="_blank" rel="noopener">Share a khutbah</a>. Its Arabic is checked against the Qur'an text and the nine hadith books, it is reviewed, and then it is published here with your name.</li>
+        <li><strong>Qur'an translations</strong> and other quoted texts inside a khutbah belong to their own publishers and are not covered by the khutbah's licence.</li>
+      </ol>
+      <p>Found a mistake, or want a khutbah taken down? Write to <a href="mailto:support@minbar-translate.com">support@minbar-translate.com</a>.</p>
     </section>
 
     <!-- Style Guide -->
@@ -560,7 +577,7 @@
     // ---------- tabs ----------
     function showView() {
       var view = (location.hash || "#all").slice(1);
-      if (["all", "style", "sources"].indexOf(view) === -1) {
+      if (["all", "about", "style", "sources"].indexOf(view) === -1) {
         // A hash pointing at a khutba id opens the list and scrolls to it.
         var target = document.getElementById(view);
         view = "all";
