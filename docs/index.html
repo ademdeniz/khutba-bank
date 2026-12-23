@@ -269,7 +269,8 @@
     });
 
     // ---------- revise with Claude ----------
-    var SITE_URL = "https://ademdeniz.github.io/khutba-bank/";
+    // The address the page is served from, so links stay right after the move to library.minbar-translate.com.
+    var SITE_URL = location.origin + location.pathname.replace(/[^/]*$/, "");
     var $revise = document.getElementById("revise");
     var $reviseTitle = document.getElementById("revise-title");
     var $reviseText = document.getElementById("revise-text");
