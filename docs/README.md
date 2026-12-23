@@ -2,7 +2,8 @@
 
 Bilingual (Bosnian / English) khutbas for the Bošnjačka Islamska Zajednica Erie.
 
-Live site: https://ademdeniz.github.io/khutba-bank/
+Live site: https://library.minbar-translate.com/ (the old address, https://ademdeniz.github.io/khutba-bank/, forwards there).
+The address is set in the repository's Settings → Pages (`CNAME` file) and in Cloudflare DNS (CNAME `library` → `ademdeniz.github.io`, DNS only). Keep the `_github-pages-challenge-ademdeniz` TXT record in Cloudflare: it keeps minbar-translate.com verified to this GitHub account.
 
 A static site: plain HTML, CSS and JavaScript with no build step. GitHub Pages serves it from the `/docs` folder on `main`.
 
