@@ -75,6 +75,26 @@ A row with `arabic` renders a full-width, right-aligned Arabic row above its Bos
 - No em dashes in khutba text.
 - All sources cited at the bottom with working links.
 
+## Shared khutbahs (from Minbar Translate)
+
+Imams share khutbahs through Minbar Translate; when Adem approves one there, Minbar writes it here itself
+(`khutbahs/<id>.json`, id added to `khutbahs/index.json`, through GitHub with the `LIBRARY_GITHUB_TOKEN` set on
+Render). These files have `"format": "text"` and are shown in one column, in their own language:
+
+```js
+{
+  id: "o-strpljenju-ab12", format: "text", title: "O strpljenju",
+  language: "bs-BA", language_name: "Bosnian",   // a Minbar khutbah language
+  date: "2026-12-24",                             // the day it was approved
+  source: "Shared", author: "Imam Hasan, Erie, PA", year: 2026, licence: "CC BY-NC 4.0",
+  mosque: "Test Masjid", tags: [],
+  paragraphs: [{ text: "Draga braćo i sestre, Allah kaže:" }, { arabic: "يَا أَيُّهَا ..." }]
+}
+```
+
+Their licence notice is the approved CC BY-NC text (the Bosnian line only for Bosnian and Croatian khutbahs). One
+"Copy" button copies the whole khutbah with the notice.
+
 ## Licence notice
 
 Each khutba shows a licence notice under its sources, and the copy buttons add it to the copied text.

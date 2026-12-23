@@ -139,7 +139,8 @@
       return (s || "").toLocaleLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
     }
     function haystack(k) {
-      var parts = [k.title_bs, k.title_en, (k.tags || []).join(" ")];
+      var parts = [k.title_bs, k.title_en, k.title, k.author, k.language_name, (k.tags || []).join(" ")];
+      (k.paragraphs || []).forEach(function (p) { parts.push(p.text, p.arabic); });
       if (k.series) parts.push(k.series.name_bs, k.series.name_en);
       (k.rows || []).forEach(function (r) { parts.push(r.bs, r.en, r.arabic_ref); });
       if (k.notice) parts.push(noticeLines(k.notice).join(" "));
@@ -156,6 +157,11 @@
       (k.rows || []).forEach(function (r) {
         words += ((r.bs || "") + " " + (r.en || "")).split(/\s+/).filter(Boolean).length;
         if (r.arabic) ayat++;
+      });
+      // A shared khutbah (one column): its own words, and its Arabic lines.
+      (k.paragraphs || []).forEach(function (p) {
+        if (p.arabic) ayat++;
+        else words += (p.text || "").split(/\s+/).filter(Boolean).length;
       });
       return Math.max(1, Math.round(words / 120 + ayat / 3));
     }
@@ -188,8 +194,9 @@
     function licenceText(k) {
       if (k.licence === "CC BY-NC 4.0") {
         var who = "\u00a9 " + (k.year || (k.date || "").slice(0, 4)) + " " + k.author + ". ";
+        var withBs = k.format !== "text" || /^(bs|hr)/.test(k.language || "");
         return {
-          bs: who + "Dijeli se pod licencom Creative Commons Imenovanje-Nekomercijalno 4.0 (CC BY-NC 4.0). Ovu hutbu smijete kopirati, održati, prevesti i prilagoditi, uz navođenje autora, ali je ne smijete prodavati niti na njoj zarađivati. Prijevodi Kur'ana i drugi citirani tekstovi u njoj pripadaju svojim izdavačima i nisu obuhvaćeni ovom licencom.",
+          bs: !withBs ? null : who + "Dijeli se pod licencom Creative Commons Imenovanje-Nekomercijalno 4.0 (CC BY-NC 4.0). Ovu hutbu smijete kopirati, održati, prevesti i prilagoditi, uz navođenje autora, ali je ne smijete prodavati niti na njoj zarađivati. Prijevodi Kur'ana i drugi citirani tekstovi u njoj pripadaju svojim izdavačima i nisu obuhvaćeni ovom licencom.",
           en: who + "Shared under the Creative Commons Attribution-NonCommercial 4.0 licence (CC BY-NC 4.0). You may copy, deliver, translate and adapt this khutbah, as long as you name the author and don't sell it or use it to make money. Qur'an translations and other quoted texts inside it belong to their own publishers and are not covered by this licence.",
           url: CC_URL
         };
@@ -215,6 +222,12 @@
     // ---------- plain-text copy ----------
     function plainText(k, mode) {
       var lines = [];
+      if (k.format === "text") {
+        lines.push(k.title, k.author, "");
+        (k.paragraphs || []).forEach(function (p) { lines.push(p.arabic || p.text, ""); });
+        lines.push(licenceLines(k, "both").join("\n\n"));
+        return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+      }
       if (mode === "bs" || mode === "both") lines.push(k.title_bs);
       if (mode === "en" || mode === "both") lines.push(k.title_en);
       lines.push("");
@@ -283,7 +296,7 @@
 
     function openRevise(k) {
       reviseKhutba = k;
-      $reviseTitle.textContent = k.title_bs + " / " + k.title_en;
+      $reviseTitle.textContent = k.format === "text" ? k.title : k.title_bs + " / " + k.title_en;
       $reviseText.value = "";
       $revise.showModal();
       $reviseText.focus();
@@ -293,7 +306,7 @@
       return [
         "I'd like help revising a khutba from the Khutba Bank of the Bošnjačka Islamska Zajednica Erie.",
         "",
-        "Khutba: " + k.title_bs + " / " + k.title_en + " (id: \"" + k.id + "\")",
+        "Khutba: " + (k.format === "text" ? k.title + " by " + k.author : k.title_bs + " / " + k.title_en) + " (id: \"" + k.id + "\")",
         "Live page: " + SITE_URL + "#" + k.id,
         "Data file: " + SITE_URL + "khutbahs/" + k.id + ".json. I have also copied the full khutba text to my clipboard and can paste it if you can't open the link.",
         "",
@@ -371,7 +384,61 @@
       }
     }
 
+    // A khutbah an imam shared through Minbar Translate: one column, in its own language.
+    function sharedCard(k) {
+      var meta = el("p", { class: "meta" }, [
+        el("time", { datetime: k.date, text: formatDate(k.date) }),
+        el("span", { class: "dot", text: "·", "aria-hidden": "true" }),
+        el("span", { class: "source", text: k.author }),
+        el("span", { class: "dot", text: "·", "aria-hidden": "true" }),
+        el("span", { text: k.language_name || k.language }),
+        el("span", { class: "dot", text: "·", "aria-hidden": "true" }),
+        el("span", { class: "reading-time", title: "Estimated time to read it aloud", text: "~" + readingMinutes(k) + " min" })
+      ]);
+      var tags = el("div", { class: "chips" });
+      (k.tags || []).forEach(function (t) { tags.appendChild(tagChip(t, state.tag === t)); });
+
+      var actions = el("div", { class: "actions" });
+      if (ME.canCopy) {
+        var copy = el("button", { type: "button", class: "btn", text: "Copy" });
+        copy.addEventListener("click", function () {
+          copyText(plainText(k, "both")).then(function () { toast("Copied!"); }, function () { toast("Copy failed"); });
+        });
+        var printBtn = el("button", { type: "button", class: "btn btn-outline", text: "Print" });
+        printBtn.addEventListener("click", function () { printKhutba(k); });
+        actions.appendChild(copy);
+        actions.appendChild(printBtn);
+      } else if (!ME.signedIn) {
+        actions.appendChild(el("a", { class: "btn", href: signInUrl(k), text: "Sign in with Minbar Translate to copy" }));
+      }
+      if (ME.owner) {
+        var reviseBtn = el("button", { type: "button", class: "btn btn-outline", text: "Revise with Claude" });
+        reviseBtn.addEventListener("click", function () { openRevise(k); });
+        actions.appendChild(reviseBtn);
+      }
+
+      var body = el("div", { class: "khutba-text" });
+      (k.paragraphs || []).forEach(function (p) {
+        body.appendChild(p.arabic ? el("p", { class: "arabic-line", lang: "ar", dir: "rtl", text: p.arabic }) : el("p", { dir: "auto", text: p.text }));
+      });
+
+      var lic = licenceText(k), licence = null;
+      if (lic) {
+        licence = el("footer", { class: "card-licence" }, [el("h3", { text: lic.bs ? "Licenca / Licence" : "Licence" })]);
+        if (lic.bs) licence.appendChild(el("p", { lang: "bs", text: lic.bs }));
+        licence.appendChild(el("p", { lang: "en", text: lic.en }));
+        licence.appendChild(el("p", null, [link(CC_URL, "creativecommons.org/licenses/by-nc/4.0")]));
+      }
+
+      return el("article", { class: "card card-shared", id: k.id }, [
+        el("header", { class: "card-head" }, [el("h2", { text: k.title }), meta, tags, actions]),
+        body,
+        licence
+      ]);
+    }
+
     function card(k) {
+      if (k.format === "text") return sharedCard(k);
       var meta = el("p", { class: "meta" }, [
         el("time", { datetime: k.date, text: formatDate(k.date) }),
         el("span", { class: "dot", text: "·", "aria-hidden": "true" }),
