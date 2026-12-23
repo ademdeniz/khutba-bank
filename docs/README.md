@@ -81,6 +81,22 @@ Each khutba shows a licence notice under its sources, and the copy buttons add i
 Original khutbas: CC BY-NC 4.0, in Bosnian and English. Adapted khutbas: a KhutbahBank credit naming the
 original title and author. Wording approved by Adem on 23 Dec 2026 (`drafts/khutbah-library-plan.md`, section D).
 
+## Who may copy (Minbar Translate login)
+
+Reading is open to everyone. On opening, the page asks Minbar Translate who is reading
+(`https://minbar-translate.com/api/library/me`, with the browser's Minbar login). Copy and Print appear only when
+Minbar says the reader may copy (an imam or mosque admin of a mosque whose plan is not paused, or a master admin);
+"Revise with Claude" only for Adem. Signed-out readers get "Sign in with Minbar Translate to copy", which comes
+back to the same khutba after logging in. On a local preview the page asks `http://localhost:8787` instead.
+
+Wording approved by Adem on 23 Dec 2026 (keep as it is):
+- "Reading is open to everyone. To copy or print, sign in with your Minbar Translate account."
+- Button: "Sign in with Minbar Translate to copy"
+- "Signed in as [name] (Minbar Translate)."
+- "Copying is off while your mosque's plan is paused."
+- "Set up the second login step in Minbar Translate first."
+- "Minbar Translate could not be reached, so copying is off for now. Please try again later."
+
 ## Local preview
 
 Run `python3 -m http.server -d docs` and visit http://localhost:8000. (Opening `index.html` straight from
