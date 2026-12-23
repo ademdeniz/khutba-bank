@@ -12,11 +12,19 @@ A static site: plain HTML, CSS and JavaScript with no build step. GitHub Pages s
 | --- | --- |
 | `index.html` | Page layout, tabs (All Khutbas, Style Guide, Sources) and the app script |
 | `style.css` | Styling: deep green `#1a472a`, gold `#d4af37`, dark mode, single column below 768px |
-| `khutbas.js` | All khutba content, as the global array `window.KHUTBAS` |
+| `khutbahs/<id>.json` | One file per khutba |
+| `khutbahs/index.json` | The list of khutba ids; a khutba shows on the site only when its id is here |
+
+## Content sources
+
+- Qur'anic Arabic: Uthmani text from quran.com (api.quran.com, verse by key).
+- English verse translations: Sahih International, via quran.com (under copyright; not covered by our licence).
+- Hadith checked against sunnah.com.
 
 ## Adding a khutba
 
-Append an object to `window.KHUTBAS` in `khutbas.js`:
+Create `khutbahs/<id>.json` and add its id to `khutbahs/index.json`. The file is JSON (double quotes, no
+comments, no trailing commas); the comments below only explain the fields:
 
 ```js
 {
@@ -26,6 +34,11 @@ Append an object to `window.KHUTBAS` in `khutbas.js`:
   date: "2026-10-16",                 // YYYY-MM-DD; upcoming dates show first in delivery order, then past ones newest first
   source: "Original",                 // "Original" or "Adapted"
   source_url: "",                     // direct link to the khutbahbank.org.uk page when adapted
+  author: "Imam Adem Garic, Erie, PA", // Original only: name shown in the licence notice
+  year: 2026,                         // Original only: year in the © line
+  licence: "CC BY-NC 4.0",            // "CC BY-NC 4.0" (Original) or "KhutbahBank" (Adapted)
+  original_title: "",                 // Adapted only: title of the khutbahbank original
+  original_author: "",                // Adapted only: its author, as on khutbahbank
   tags: ["sabr", "tawakkul"],
   series: {                           // optional: groups khutbas into a numbered series
     name_bs: "Zajednica i odgovornost", name_en: "Community and Responsibility", part: 1, total: 6
@@ -61,6 +74,13 @@ A row with `arabic` renders a full-width, right-aligned Arabic row above its Bos
 - No em dashes in khutba text.
 - All sources cited at the bottom with working links.
 
+## Licence notice
+
+Each khutba shows a licence notice under its sources, and the copy buttons add it to the copied text.
+Original khutbas: CC BY-NC 4.0, in Bosnian and English. Adapted khutbas: a KhutbahBank credit naming the
+original title and author. Wording approved by Adem on 23 Dec 2026 (`drafts/khutbah-library-plan.md`, section D).
+
 ## Local preview
 
-Open `docs/index.html` directly in a browser, or run `python3 -m http.server -d docs` and visit http://localhost:8000.
+Run `python3 -m http.server -d docs` and visit http://localhost:8000. (Opening `index.html` straight from
+disk no longer works: browsers don't let a file opened from disk read the khutba files.)

@@ -87,7 +87,7 @@
       <p id="revise-title" class="revise-khutba"></p>
       <label for="revise-text">What would you like changed?</label>
       <textarea id="revise-text" rows="5" placeholder="For example: make the second part shorter, add a dova for the sick, simplify the Bosnian for younger listeners..."></textarea>
-      <p class="hint">This opens a new chat on claude.ai with the khutba and our house style already filled in. You'll need to be signed in to Claude. When you're happy with the result, ask Claude for the updated khutba and send it to whoever maintains this site, or paste it into <code>docs/khutbas.js</code> on GitHub.</p>
+      <p class="hint">This opens a new chat on claude.ai with the khutba and our house style already filled in. You'll need to be signed in to Claude. When you're happy with the result, ask Claude for the updated khutba and send it to whoever maintains this site, or paste it into its file in <code>docs/khutbahs/</code> on GitHub.</p>
       <div class="dialog-actions">
         <button type="submit" value="cancel" class="btn btn-outline" formnovalidate>Cancel</button>
         <button type="submit" value="open" class="btn">Open in Claude</button>
@@ -95,19 +95,19 @@
     </form>
   </dialog>
 
-  <script src="khutbas.js"></script>
   <script>
   (function () {
     "use strict";
 
     // Upcoming khutbas first, in delivery order; then past ones, newest first.
     var TODAY = new Date().toISOString().slice(0, 10);
-    var KHUTBAS = (window.KHUTBAS || []).slice().sort(function (a, b) {
+    function byDeliveryOrder(a, b) {
       var da = a.date || "", db = b.date || "";
       var ua = da >= TODAY, ub = db >= TODAY;
       if (ua !== ub) return ua ? -1 : 1;
       return ua ? da.localeCompare(db) : db.localeCompare(da);
-    });
+    }
+    var KHUTBAS = [];
     var state = { query: "", tag: null };
 
     var $list = document.getElementById("list");
@@ -144,7 +144,6 @@
     function noticeLines(n) {
       return [n.title].concat(n.intro || [], (n.items || []).map(function (i) { return "- " + i; }), n.outro || []).filter(Boolean);
     }
-    KHUTBAS.forEach(function (k) { k._hay = haystack(k); });
 
     // Spoken estimate for both languages: ~120 words per minute plus ~20 seconds per recited ayah.
     function readingMinutes(k) {
@@ -174,8 +173,38 @@
       (k.references || []).forEach(function (ref) {
         if (!seen[ref.url]) { seen[ref.url] = 1; out.push(ref); }
       });
-      if (k.source_url) out.push({ label: "Adapted from Khutbah Bank: " + k.title_en, url: k.source_url });
+      if (k.source_url) out.push({ label: "Adapted from KhutbahBank: \u201c" + (k.original_title || k.title_en) + "\u201d" + (k.original_author ? " by " + k.original_author : ""), url: k.source_url });
       return out;
+    }
+
+    // ---------- licence ----------
+    // Wording approved by Adem on 23 Dec 2026 (docs/drafts/khutbah-library-plan.md, section D).
+    var CC_URL = "https://creativecommons.org/licenses/by-nc/4.0/";
+    function licenceText(k) {
+      if (k.licence === "CC BY-NC 4.0") {
+        var who = "\u00a9 " + (k.year || (k.date || "").slice(0, 4)) + " " + k.author + ". ";
+        return {
+          bs: who + "Dijeli se pod licencom Creative Commons Imenovanje-Nekomercijalno 4.0 (CC BY-NC 4.0). Ovu hutbu smijete kopirati, održati, prevesti i prilagoditi, uz navođenje autora, ali je ne smijete prodavati niti na njoj zarađivati. Prijevodi Kur'ana i drugi citirani tekstovi u njoj pripadaju svojim izdavačima i nisu obuhvaćeni ovom licencom.",
+          en: who + "Shared under the Creative Commons Attribution-NonCommercial 4.0 licence (CC BY-NC 4.0). You may copy, deliver, translate and adapt this khutbah, as long as you name the author and don't sell it or use it to make money. Qur'an translations and other quoted texts inside it belong to their own publishers and are not covered by this licence.",
+          url: CC_URL
+        };
+      }
+      if (k.licence === "KhutbahBank") {
+        return {
+          en: "Adapted and translated from \u201c" + k.original_title + "\u201d by " + k.original_author + ", published on KhutbahBank (khutbahbank.org.uk), used with their permission. KhutbahBank's material may not be sold or used for financial gain.",
+          url: k.source_url
+        };
+      }
+      return null;
+    }
+    function licenceLines(k, mode) {
+      var l = licenceText(k);
+      if (!l) return [];
+      var lines = [];
+      if (l.bs && mode !== "en") lines.push(l.bs);
+      if (l.en && (mode !== "bs" || !l.bs)) lines.push(l.en);
+      if (l.url === CC_URL) lines.push(CC_URL);
+      return lines;
     }
 
     // ---------- plain-text copy ----------
@@ -199,6 +228,8 @@
         lines.push(mode === "bs" ? "Izvori:" : mode === "en" ? "Sources:" : "Izvori / Sources:");
         cites.forEach(function (c) { lines.push("- " + c.label + ": " + c.url); });
       }
+      var lic = licenceLines(k, mode);
+      if (lic.length) lines.push("", lic.join("\n\n"));
       return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
     }
 
@@ -258,7 +289,7 @@
         "",
         "Khutba: " + k.title_bs + " / " + k.title_en + " (id: \"" + k.id + "\")",
         "Live page: " + SITE_URL + "#" + k.id,
-        "Data file: " + SITE_URL + "khutbas.js (the object with id \"" + k.id + "\"). I have also copied the full khutba text to my clipboard and can paste it if you can't open the link.",
+        "Data file: " + SITE_URL + "khutbahs/" + k.id + ".json. I have also copied the full khutba text to my clipboard and can paste it if you can't open the link.",
         "",
         "What I'd like changed:",
         request,
@@ -270,7 +301,7 @@
         "- Reading both languages aloud takes 10 to 15 minutes at most (about 1,300 to 1,800 words in total).",
         "- Emotionally grounded, spiritually reflective, warm flowing prose. No em dashes.",
         "",
-        "First discuss the changes with me. When I'm happy, give me the complete updated khutba object for khutbas.js."
+        "First discuss the changes with me. When I'm happy, give me the complete updated khutba file (" + k.id + ".json)."
       ].join("\n");
     }
 
@@ -376,6 +407,14 @@
       var srcList = el("ol", { class: "cites" });
       cites.forEach(function (c) { srcList.appendChild(el("li", null, [link(c.url, c.label)])); });
 
+      var lic = licenceText(k), licence = null;
+      if (lic) {
+        licence = el("footer", { class: "card-licence" }, [el("h3", { text: lic.bs ? "Licenca / Licence" : "Izvor i licenca / Source and licence" })]);
+        if (lic.bs) licence.appendChild(el("p", { lang: "bs", text: lic.bs }));
+        licence.appendChild(el("p", { lang: "en", text: lic.en }));
+        if (lic.url === CC_URL) licence.appendChild(el("p", null, [link(CC_URL, "creativecommons.org/licenses/by-nc/4.0")]));
+      }
+
       return el("article", { class: "card", id: k.id }, [
         el("header", { class: "card-head" }, [
           el("h2", { lang: "bs", text: k.title_bs }),
@@ -387,7 +426,8 @@
         ]),
         el("div", { class: "table-wrap" }, [table]),
         notice,
-        cites.length ? el("footer", { class: "card-sources" }, [el("h3", { text: "Izvori / Sources" }), srcList]) : null
+        cites.length ? el("footer", { class: "card-sources" }, [el("h3", { text: "Izvori / Sources" }), srcList]) : null,
+        licence
       ]);
     }
 
@@ -427,8 +467,29 @@
 
     $search.addEventListener("input", function () { state.query = $search.value; render(); });
     window.addEventListener("hashchange", showView);
-    render();
+
+    // ---------- loading ----------
+    // One file per khutbah in khutbahs/, listed in khutbahs/index.json.
+    function getJSON(url) {
+      return fetch(url, { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error(url + ": " + r.status);
+        return r.json();
+      });
+    }
     showView();
+    $count.textContent = "Loading…";
+    getJSON("khutbahs/index.json").then(function (ids) {
+      return Promise.all(ids.map(function (id) { return getJSON("khutbahs/" + encodeURIComponent(id) + ".json"); }));
+    }).then(function (list) {
+      KHUTBAS = list.sort(byDeliveryOrder);
+      KHUTBAS.forEach(function (k) { k._hay = haystack(k); });
+      render();
+      showView();
+    }).catch(function () {
+      $count.textContent = "";
+      $list.textContent = "";
+      $list.appendChild(el("p", { class: "empty", text: "The khutbas could not be loaded. Please refresh the page." }));
+    });
   })();
   </script>
 </body>

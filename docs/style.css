@@ -335,3 +335,11 @@ main { padding-top: 28px; padding-bottom: 48px; }
   font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
   background: var(--gold); color: #1a472a; padding: 2px 8px; border-radius: 999px;
 }
+
+/* ---------- licence notice ---------- */
+.card-licence { margin: 0 24px 22px; padding: 12px 0 0; border-top: 1px solid var(--border); font-size: .82rem; color: var(--muted); }
+.card-licence h3 { margin: 0 0 6px; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.card-licence p { margin: 0 0 6px; }
+.card-licence > :last-child { margin-bottom: 0; }
+@media (max-width: 767px) { .card-licence { margin: 0 16px 18px; } }
+@media print { .card-licence { margin: 12px 0 0; } }
