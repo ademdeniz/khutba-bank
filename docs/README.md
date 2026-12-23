@@ -109,6 +109,10 @@ Minbar says the reader may copy (an imam or mosque admin of a mosque whose plan 
 "Revise with Claude" only for Adem. Signed-out readers get "Sign in with Minbar Translate to copy", which comes
 back to the same khutba after logging in. On a local preview the page asks `http://localhost:8787` instead.
 
+Signed-in imams also get **Use for Jumu'ah** on khutbahs under CC BY-NC 4.0 (not on those adapted from KhutbahBank):
+it opens `https://minbar-translate.com/prepare?library=<id>`, where Minbar reads the khutbah's file from this site and
+prepares it like an upload.
+
 Wording approved by Adem on 23 Dec 2026 (keep as it is):
 - "Reading is open to everyone. To copy or print, sign in with your Minbar Translate account."
 - Button: "Sign in with Minbar Translate to copy"

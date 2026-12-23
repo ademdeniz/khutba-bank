@@ -351,6 +351,12 @@
     });
 
     // ---------- who is reading (Minbar Translate login) ----------
+    // "Use for Jumu'ah": opens the imam's Khutbahs page in Minbar Translate, which prepares this khutbah. Only where the
+    // licence allows it (CC BY-NC 4.0), not for khutbahs adapted from KhutbahBank (Adem, 23 Dec 2026).
+    function jumuahButton(k) {
+      if (!ME.canCopy || k.licence !== "CC BY-NC 4.0") return null;
+      return el("a", { class: "btn btn-outline", href: MINBAR + "/prepare?library=" + encodeURIComponent(k.id), target: "_blank", rel: "noopener", text: "Use for Jumu'ah" });
+    }
     function signInUrl(k) {
       return MINBAR + "/login?next=" + encodeURIComponent(SITE_URL + (k ? "#" + k.id : ""));
     }
@@ -425,6 +431,8 @@
         printBtn.addEventListener("click", function () { printKhutba(k); });
         actions.appendChild(copy);
         actions.appendChild(printBtn);
+        var useShared = jumuahButton(k);
+        if (useShared) actions.appendChild(useShared);
       } else if (!ME.signedIn) {
         actions.appendChild(el("a", { class: "btn", href: signInUrl(k), text: "Sign in with Minbar Translate to copy" }));
       }
@@ -483,6 +491,8 @@
         var printBtn = el("button", { type: "button", class: "btn btn-outline", text: "Print" });
         printBtn.addEventListener("click", function () { printKhutba(k); });
         actions.appendChild(printBtn);
+        var use = jumuahButton(k);
+        if (use) actions.appendChild(use);
       } else if (!ME.signedIn) {
         actions.appendChild(el("a", { class: "btn", href: signInUrl(k), text: "Sign in with Minbar Translate to copy" }));
       }
