@@ -31,6 +31,7 @@
           <input id="search" type="search" placeholder="Search by title, tag, or any word (Bosnian or English)" autocomplete="off">
         </label>
         <div id="tag-filter" class="chips" aria-label="Filter by tag"></div>
+        <p id="who" class="who" aria-live="polite"></p>
         <p id="count" class="count" aria-live="polite"></p>
       </div>
       <div id="list" class="list"></div>
@@ -108,12 +109,16 @@
       return ua ? da.localeCompare(db) : db.localeCompare(da);
     }
     var KHUTBAS = [];
+    // Who is reading, as Minbar Translate answers it (signed in, may copy, is Adem). Until it answers, nobody may copy.
+    var ME = { signedIn: false, canCopy: false, owner: false };
+    var MINBAR = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:8787" : "https://minbar-translate.com";
     var state = { query: "", tag: null };
 
     var $list = document.getElementById("list");
     var $search = document.getElementById("search");
     var $tagFilter = document.getElementById("tag-filter");
     var $count = document.getElementById("count");
+    var $who = document.getElementById("who");
     var $toast = document.getElementById("toast");
 
     // ---------- helpers ----------
@@ -315,6 +320,35 @@
       copyText(plainText(k, "both")).then(function () { toast("Opened Claude. Khutba text copied too."); }, function () {});
     });
 
+    // ---------- who is reading (Minbar Translate login) ----------
+    function signInUrl(k) {
+      return MINBAR + "/login?next=" + encodeURIComponent(SITE_URL + (k ? "#" + k.id : ""));
+    }
+    function askMinbar() {
+      var stop = new AbortController();
+      var timer = setTimeout(function () { stop.abort(); }, 6000);
+      return fetch(MINBAR + "/api/library/me", { credentials: "include", cache: "no-store", signal: stop.signal })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .catch(function () { return { signedIn: false, canCopy: false, owner: false, unreachable: true }; })
+        .finally(function () { clearTimeout(timer); });
+    }
+    function renderWho() {
+      $who.textContent = "";
+      if (ME.unreachable) {
+        $who.textContent = "Minbar Translate could not be reached, so copying is off for now. Please try again later.";
+      } else if (!ME.signedIn) {
+        $who.appendChild(document.createTextNode("Reading is open to everyone. To copy or print, "));
+        $who.appendChild(el("a", { href: signInUrl(null), text: "sign in with your Minbar Translate account" }));
+        $who.appendChild(document.createTextNode("."));
+      } else {
+        var line = "Signed in as " + ME.name + " (Minbar Translate).";
+        if (ME.why === "paused") line += " Copying is off while your mosque's plan is paused.";
+        else if (ME.why === "setup") line += " Set up the second login step in Minbar Translate first.";
+        else if (!ME.canCopy) line += " Your account cannot copy khutbas.";
+        $who.textContent = line;
+      }
+    }
+
     // ---------- rendering ----------
     function tagChip(tag, active) {
       var b = el("button", { type: "button", class: "chip" + (active ? " active" : ""), "aria-pressed": active ? "true" : "false", text: "#" + tag });
@@ -354,19 +388,26 @@
       (k.tags || []).forEach(function (t) { tags.appendChild(tagChip(t, state.tag === t)); });
 
       var actions = el("div", { class: "actions" });
-      [["bs", "Copy Bosnian"], ["en", "Copy English"], ["both", "Copy Both"]].forEach(function (pair) {
-        var b = el("button", { type: "button", class: "btn", text: pair[1] });
-        b.addEventListener("click", function () {
-          copyText(plainText(k, pair[0])).then(function () { toast("Copied!"); }, function () { toast("Copy failed"); });
+      if (ME.canCopy) {
+        [["bs", "Copy Bosnian"], ["en", "Copy English"], ["both", "Copy Both"]].forEach(function (pair) {
+          var b = el("button", { type: "button", class: "btn", text: pair[1] });
+          b.addEventListener("click", function () {
+            copyText(plainText(k, pair[0])).then(function () { toast("Copied!"); }, function () { toast("Copy failed"); });
+          });
+          actions.appendChild(b);
         });
-        actions.appendChild(b);
-      });
-      var printBtn = el("button", { type: "button", class: "btn btn-outline", text: "Print" });
-      printBtn.addEventListener("click", function () { printKhutba(k); });
-      var reviseBtn = el("button", { type: "button", class: "btn btn-outline", text: "Revise with Claude" });
-      reviseBtn.addEventListener("click", function () { openRevise(k); });
-      actions.appendChild(printBtn);
-      actions.appendChild(reviseBtn);
+        var printBtn = el("button", { type: "button", class: "btn btn-outline", text: "Print" });
+        printBtn.addEventListener("click", function () { printKhutba(k); });
+        actions.appendChild(printBtn);
+      } else if (!ME.signedIn) {
+        actions.appendChild(el("a", { class: "btn", href: signInUrl(k), text: "Sign in with Minbar Translate to copy" }));
+      }
+      // Only Adem sees this (Minbar Translate says whether the reader is him).
+      if (ME.owner) {
+        var reviseBtn = el("button", { type: "button", class: "btn btn-outline", text: "Revise with Claude" });
+        reviseBtn.addEventListener("click", function () { openRevise(k); });
+        actions.appendChild(reviseBtn);
+      }
 
       var tbody = el("tbody");
       (k.rows || []).forEach(function (r) {
@@ -479,9 +520,13 @@
     }
     showView();
     $count.textContent = "Loading…";
+    var me = askMinbar();
     getJSON("khutbahs/index.json").then(function (ids) {
       return Promise.all(ids.map(function (id) { return getJSON("khutbahs/" + encodeURIComponent(id) + ".json"); }));
     }).then(function (list) {
+      return me.then(function (answer) { ME = answer; return list; });
+    }).then(function (list) {
+      renderWho();
       KHUTBAS = list.sort(byDeliveryOrder);
       KHUTBAS.forEach(function (k) { k._hay = haystack(k); });
       render();

@@ -343,3 +343,8 @@ main { padding-top: 28px; padding-bottom: 48px; }
 .card-licence > :last-child { margin-bottom: 0; }
 @media (max-width: 767px) { .card-licence { margin: 0 16px 18px; } }
 @media print { .card-licence { margin: 12px 0 0; } }
+
+/* ---------- who is reading (Minbar Translate login) ---------- */
+.who { margin: 10px 0 0; font-size: .9rem; color: var(--muted); }
+.who a { color: var(--green-soft); }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
