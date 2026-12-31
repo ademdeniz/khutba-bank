@@ -202,6 +202,8 @@
         if (!seen[ref.url]) { seen[ref.url] = 1; out.push(ref); }
       });
       if (k.source_url) out.push({ label: "Adapted from KhutbahBank: \u201c" + (k.original_title || k.title_en) + "\u201d" + (k.original_author ? " by " + k.original_author : ""), url: k.source_url });
+      // Adapted from a text with no web page (e.g. sent to Adem): credit it without a link.
+      else if (k.source === "Adapted" && k.original_author) out.push({ label: "Adapted from \u201c" + (k.original_title || k.title_bs) + "\u201d by " + k.original_author, url: "" });
       return out;
     }
 
@@ -261,7 +263,7 @@
       var cites = citations(k);
       if (cites.length) {
         lines.push(mode === "bs" ? "Izvori:" : mode === "en" ? "Sources:" : "Izvori / Sources:");
-        cites.forEach(function (c) { lines.push("- " + c.label + ": " + c.url); });
+        cites.forEach(function (c) { lines.push("- " + c.label + (c.url ? ": " + c.url : "")); });
       }
       var lic = licenceLines(k, mode);
       if (lic.length) lines.push("", lic.join("\n\n"));
@@ -541,7 +543,7 @@
 
       var cites = citations(k);
       var srcList = el("ol", { class: "cites" });
-      cites.forEach(function (c) { srcList.appendChild(el("li", null, [link(c.url, c.label)])); });
+      cites.forEach(function (c) { srcList.appendChild(el("li", null, [c.url ? link(c.url, c.label) : el("span", { text: c.label })])); });
 
       var lic = licenceText(k), licence = null;
       if (lic) {
